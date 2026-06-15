@@ -1,31 +1,36 @@
 export type Lang = "no" | "en";
 
+export type PostExample = {
+  business: string;
+  handle: string;
+  caption: string;
+};
+
 export type Dictionary = {
-  nav: { signin: string; cta: string };
+  nav: { cta: string };
   hero: {
-    badge: string;
+    pill: string;
     title: string;
-    titleAccent: string;
     subtitle: string;
     cta: string;
     ctaNote: string;
-    socialProof: string;
+    post: PostExample;
   };
   problem: {
-    kicker: string;
     title: string;
     items: { title: string; body: string }[];
   };
   how: {
     kicker: string;
     title: string;
-    subtitle: string;
     steps: { title: string; body: string }[];
   };
-  features: {
+  cases: {
     kicker: string;
     title: string;
-    items: { title: string; body: string }[];
+    subtitle: string;
+    // Order matches the fixed categories: cafe, salon, gym.
+    items: PostExample[];
   };
   pricing: {
     kicker: string;
@@ -35,6 +40,14 @@ export type Dictionary = {
     note: string;
     bullets: string[];
     cta: string;
+  };
+  trust: {
+    madeInNorway: string;
+    founderQuote: string;
+    founderName: string;
+    founderRole: string;
+    // Uses {count}.
+    waitlistLabel: string;
   };
   waitlist: {
     kicker: string;
@@ -54,96 +67,108 @@ export type Dictionary = {
   };
   footer: {
     tagline: string;
-    rights: string;
     madeWith: string;
   };
 };
 
 export const dictionaries: Record<Lang, Dictionary> = {
   no: {
-    nav: { signin: "Logg inn", cta: "Få tidlig tilgang" },
+    nav: { cta: "Få tidlig tilgang" },
     hero: {
-      badge: "Nå i tidlig tilgang",
-      title: "Ferdig innhold til sosiale medier",
-      titleAccent: "på sekunder",
+      pill: "Norsk-laget · Tidlig tilgang åpen",
+      title: "Proft innhold til sosiale medier — på minutter",
       subtitle:
-        "Beskriv bedriften din én gang, så lager vi ferdige innlegg — bilder og tekst — tilpasset merkevaren din. På norsk eller engelsk. Bygget for deg som driver bedrift, ikke for tekniske eksperter.",
+        "Vi forteller deg hva du skal poste, og lager innlegget av dine egne bilder.",
       cta: "Få tidlig tilgang",
-      ctaNote: "Gratis å bli med på ventelisten. Ingen kort kreves.",
-      socialProof: "Laget for små bedrifter, butikker og enkeltpersonforetak",
+      ctaNote: "Gratis å bli med. Ingen binding.",
+      post: {
+        business: "Kafé Nord",
+        handle: "@kafenord",
+        caption:
+          "Nytrukket kaffe og varme kanelsnurrer rett fra ovnen ☕ Vi åpner 07.30 — stikk innom før jobben!",
+      },
     },
     problem: {
-      kicker: "Problemet",
-      title: "Å poste jevnlig er slitsomt",
+      title: "Kjenner du deg igjen?",
       items: [
         {
-          title: "Du vet aldri hva du skal poste",
-          body: "Det blanke arket stopper deg hver gang. Idéer tar tid du ikke har.",
+          title: "Du vet ikke hva du skal poste",
+          body: "Det blanke arket stopper deg hver gang.",
         },
         {
-          title: "Det blir aldri gjort jevnlig",
-          body: "Travle uker betyr ingen innlegg, og da glemmer kundene deg.",
+          title: "Du har ikke tid",
+          body: "Drift og kunder kommer først. Innleggene blir liggende.",
         },
         {
-          title: "Et byrå er dyrt",
-          body: "Tusenvis i måneden for hjelp er ikke et alternativ for en liten bedrift.",
+          title: "Byrå er dyrt",
+          body: "Tusenvis i måneden er ikke aktuelt for en liten bedrift.",
         },
       ],
     },
     how: {
       kicker: "Slik fungerer det",
-      title: "Fra idé til innlegg i tre steg",
-      subtitle: "Ingen tekniske kunnskaper nødvendig.",
+      title: "Tre enkle steg",
       steps: [
         {
           title: "Beskriv bedriften din",
-          body: "Fortell oss hva du driver med, tonen din og hvem du snakker til. Bare én gang.",
+          body: "Fortell kort hva du driver med og hvem du snakker til. Bare én gang.",
         },
         {
-          title: "Velg hva du vil lage",
-          body: "Kampanje, tilbud, tips eller bak-kulissene — velg, så foreslår vi resten.",
+          title: "Få ferdige forslag",
+          body: "Du får en strøm av idéer tilpasset bedriften din — alltid noe å poste.",
         },
         {
           title: "Kopier og post",
-          body: "Få ferdig tekst og bilde tilpasset merkevaren. Lim inn og publiser.",
+          body: "Velg et bilde, få ferdig tekst, lim inn og publiser.",
         },
       ],
     },
-    features: {
-      kicker: "Funksjoner",
-      title: "Bygget rundt din bedrift",
+    cases: {
+      kicker: "Eksempler",
+      title: "Funker for din bedrift",
+      subtitle: "Ekte eksempler på innlegg laget for vanlige norske bedrifter.",
       items: [
         {
-          title: "Merkevareprofil som husker deg",
-          body: "Vi lærer tonen, fargene og budskapet ditt, så alt innhold føles som deg.",
+          business: "Kafé Nord",
+          handle: "@kafenord",
+          caption:
+            "Frisk morgenkaffe og nystekte boller 🥐 Ukens favoritt: kardemommesnurr. Vi sees i baren!",
         },
         {
-          title: "Idéer så du aldri møter et blankt ark",
-          body: "Få ferske forslag til hva du kan poste — tilpasset bransjen og sesongen.",
+          business: "Salong Eva",
+          handle: "@salongeva",
+          caption:
+            "Ny uke, ny stil 💇‍♀️ Vi har noen ledige timer på torsdag. Book i lenken i bio!",
         },
         {
-          title: "Norsk og engelsk",
-          body: "Lag innhold på begge språk med ett klikk. Perfekt for lokale og internasjonale kunder.",
-        },
-        {
-          title: "Bruk dine egne bilder",
-          body: "Last opp produktbilder, så setter vi sammen innlegg som ser proffe ut.",
+          business: "Nord Trening",
+          handle: "@nordtrening",
+          caption:
+            "Mandagsmotivasjon 💪 Ny uke, nye mål. Drop-in er alltid åpent — vi sees på matta!",
         },
       ],
     },
     pricing: {
       kicker: "Pris",
-      title: "Enkelt og forutsigbart",
+      title: "Enkel og forutsigbar pris",
       price: "Fra 99 kr",
       period: "/måned",
-      note: "Endelige priser settes ved lansering. Bli med tidlig for lansertilbud.",
+      note: "Endelig pris settes ved lansering. Bli med tidlig for lansertilbud.",
       bullets: [
-        "Ubegrenset innholdsidéer",
-        "Innlegg på norsk og engelsk",
-        "Dine egne bilder og merkevare",
+        "Ubegrenset med innholdsforslag",
+        "Lag innlegg fra dine egne bilder",
+        "Norsk og engelsk",
         "Si opp når du vil",
       ],
       cta: "Få tidlig tilgang",
+    },
+    trust: {
+      madeInNorway: "Laget i Norge",
+      founderQuote:
+        "Hei, jeg heter Mari, og jeg lagde dette fordi jeg så hvor mye små bedrifter strever med å poste jevnlig. Det skal være enkelt — også for deg som ikke er teknisk.",
+      founderName: "Mari Haugen",
+      founderRole: "Gründer",
+      waitlistLabel: "{count} bedrifter står allerede på ventelisten",
     },
     waitlist: {
       kicker: "Venteliste",
@@ -164,95 +189,107 @@ export const dictionaries: Record<Lang, Dictionary> = {
       privacy: "Vi sender kun relevant info om lansering. Ingen spam.",
     },
     footer: {
-      tagline: "Ferdig innhold til sosiale medier — bygget for små bedrifter.",
-      rights: "Alle rettigheter forbeholdt.",
+      tagline: "Proft innhold til sosiale medier — laget for små bedrifter.",
       madeWith: "Laget i Norge",
     },
   },
   en: {
-    nav: { signin: "Sign in", cta: "Get early access" },
+    nav: { cta: "Get early access" },
     hero: {
-      badge: "Now in early access",
-      title: "Ready-to-post social content",
-      titleAccent: "in seconds",
+      pill: "Made in Norway · Early access open",
+      title: "Professional social content — in minutes",
       subtitle:
-        "Describe your business once, and we generate finished posts — images and captions — tailored to your brand. In Norwegian or English. Built for business owners, not tech experts.",
+        "We tell you what to post, and create the post from your own photos.",
       cta: "Get early access",
-      ctaNote: "Free to join the waitlist. No card required.",
-      socialProof: "Made for small businesses, shops and solo founders",
+      ctaNote: "Free to join. No commitment.",
+      post: {
+        business: "Kafé Nord",
+        handle: "@kafenord",
+        caption:
+          "Freshly brewed coffee and warm cinnamon buns straight from the oven ☕ We open at 7:30 — pop in before work!",
+      },
     },
     problem: {
-      kicker: "The problem",
-      title: "Posting consistently is exhausting",
+      title: "Sound familiar?",
       items: [
         {
-          title: "You never know what to post",
-          body: "The blank page stops you every time. Ideas take time you don't have.",
+          title: "You don't know what to post",
+          body: "The blank page stops you every single time.",
         },
         {
-          title: "It never happens regularly",
-          body: "Busy weeks mean no posts — and then customers forget you exist.",
+          title: "You don't have time",
+          body: "Running the business comes first. Posts get left behind.",
         },
         {
           title: "An agency is expensive",
-          body: "Thousands a month for help simply isn't an option for a small business.",
+          body: "Thousands a month simply isn't an option for a small business.",
         },
       ],
     },
     how: {
       kicker: "How it works",
-      title: "From idea to post in three steps",
-      subtitle: "No technical skills required.",
+      title: "Three simple steps",
       steps: [
         {
           title: "Describe your business",
-          body: "Tell us what you do, your tone, and who you talk to. Just once.",
+          body: "Tell us briefly what you do and who you talk to. Just once.",
         },
         {
-          title: "Pick what to make",
-          body: "Campaign, offer, tip or behind-the-scenes — choose and we suggest the rest.",
+          title: "Get ready-made suggestions",
+          body: "A steady feed of ideas tailored to your business — always something to post.",
         },
         {
           title: "Copy & post",
-          body: "Get finished copy and an image tailored to your brand. Paste and publish.",
+          body: "Pick a photo, get finished copy, paste and publish.",
         },
       ],
     },
-    features: {
-      kicker: "Features",
-      title: "Built around your business",
+    cases: {
+      kicker: "Examples",
+      title: "Works for your business",
+      subtitle: "Real examples of posts made for everyday small businesses.",
       items: [
         {
-          title: "A brand profile that remembers you",
-          body: "We learn your tone, colours and message, so every post feels like you.",
+          business: "Kafé Nord",
+          handle: "@kafenord",
+          caption:
+            "Fresh morning coffee and just-baked buns 🥐 This week's favourite: cardamom swirl. See you at the bar!",
         },
         {
-          title: "Ideas so you never face a blank page",
-          body: "Get fresh suggestions for what to post — matched to your industry and season.",
+          business: "Salong Eva",
+          handle: "@salongeva",
+          caption:
+            "New week, new look 💇‍♀️ We've got a few open slots on Thursday. Book via the link in bio!",
         },
         {
-          title: "Norwegian & English",
-          body: "Create content in both languages with one click. Perfect for local and global reach.",
-        },
-        {
-          title: "Use your own photos",
-          body: "Upload product shots and we'll compose posts that look professional.",
+          business: "Nord Trening",
+          handle: "@nordtrening",
+          caption:
+            "Monday motivation 💪 New week, new goals. Drop-in is always open — see you on the mat!",
         },
       ],
     },
     pricing: {
       kicker: "Pricing",
-      title: "Simple and predictable",
+      title: "Simple, predictable pricing",
       price: "From 99 kr",
       period: "/month",
       note: "Final pricing set at launch. Join early for a launch deal.",
       bullets: [
-        "Unlimited content ideas",
-        "Posts in Norwegian and English",
-        "Your own photos and brand",
+        "Unlimited content suggestions",
+        "Create posts from your own photos",
+        "Norwegian and English",
         "Cancel anytime",
       ],
       cta: "Get early access",
+    },
+    trust: {
+      madeInNorway: "Made in Norway",
+      founderQuote:
+        "Hi, I'm Mari, and I built this because I saw how much small businesses struggle to post consistently. It should be easy — even if you're not technical.",
+      founderName: "Mari Haugen",
+      founderRole: "Founder",
+      waitlistLabel: "{count} businesses already on the waitlist",
     },
     waitlist: {
       kicker: "Waitlist",
@@ -266,15 +303,13 @@ export const dictionaries: Record<Lang, Dictionary> = {
       submit: "Get early access",
       submitting: "Sending …",
       successTitle: "You're on the list! 🎉",
-      successBody:
-        "Thanks! We'll email you as soon as you can get started.",
+      successBody: "Thanks! We'll email you as soon as you can get started.",
       errorGeneric: "Something went wrong. Please try again in a moment.",
       errorEmail: "Please enter a valid email address.",
       privacy: "We only send relevant launch updates. No spam.",
     },
     footer: {
-      tagline: "Ready-to-post social content — built for small businesses.",
-      rights: "All rights reserved.",
+      tagline: "Professional social content — built for small businesses.",
       madeWith: "Made in Norway",
     },
   },

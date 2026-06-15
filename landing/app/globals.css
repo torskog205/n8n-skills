@@ -15,15 +15,18 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Subtle reusable section container */
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
+  /* One warm accent CTA — rounded, soft shadow, calm. */
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:bg-accent-hover hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-white shadow-soft transition-all hover:bg-accent-hover focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/25 active:scale-[0.99];
+  }
+  .card {
+    @apply rounded-2xl border border-stone-200/80 bg-white shadow-card;
   }
   .kicker {
-    @apply text-sm font-semibold uppercase tracking-wider text-accent;
+    @apply text-sm font-semibold tracking-wide text-accent;
   }
 }

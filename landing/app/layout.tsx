@@ -10,13 +10,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Ferdig innhold til sosiale medier på sekunder",
+  title: "Proft innhold til sosiale medier — på minutter",
   description:
-    "Beskriv bedriften din én gang og få ferdige innlegg — bilder og tekst — tilpasset merkevaren din. På norsk eller engelsk. Bygget for små bedrifter.",
+    "Vi forteller deg hva du skal poste, og lager innlegget av dine egne bilder. Laget for små norske bedrifter — enklere enn vanlige AI-verktøy.",
   openGraph: {
-    title: "Ferdig innhold til sosiale medier på sekunder",
+    title: "Proft innhold til sosiale medier — på minutter",
     description:
-      "AI-markedsføring for små bedrifter. Beskriv bedriften din én gang og generer ferdige innlegg på sekunder.",
+      "Vi forteller deg hva du skal poste, og lager innlegget av dine egne bilder. Laget for små norske bedrifter.",
     type: "website",
   },
 };
@@ -28,7 +28,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="no" className={inter.variable}>
-      <body className="bg-white text-slate-900 antialiased">
+      <body className="bg-paper text-stone-800 antialiased">
         {children}
         <Analytics />
       </body>

@@ -9,19 +9,34 @@ Analytics so you can validate interest before building the full product.
 
 ## What's on the page
 
-1. **Hero** — headline, subheadline and a primary CTA ("Få tidlig tilgang").
-2. **Problem** — posting consistently is hard, blank-page paralysis, agencies cost too much.
-3. **How it works** — 3 steps: describe your business → pick what to make → copy & post.
-4. **Features** — brand profile, content ideas, Norwegian + English, your own photos.
+1. **Hero** — headline + one-line subheadline + a single primary CTA
+   ("Få tidlig tilgang"), next to a **phone mockup** showing an example
+   finished post (image + caption).
+2. **Problem** — du vet ikke hva du skal poste / du har ikke tid / byrå er dyrt.
+3. **How it works** — 3 steps: describe your business → get ready-made
+   suggestions → copy & post.
+4. **"Funker for din bedrift"** — example post cards for a café, a salon and a
+   gym, so visitors instantly see it fits them.
 5. **Pricing teaser** — "Fra 99 kr/måned" + CTA.
-6. **Waitlist form** — name + email, saved to Supabase (with a console.log fallback).
-7. **Footer.**
+6. **Trust row** — "Laget i Norge" 🇳🇴, a founder photo placeholder + honest
+   line, and a "X bedrifter på ventelisten" counter.
+7. **Waitlist form** — name + email, saved to Supabase (with a console.log fallback).
+8. **Footer.**
 
 Extras:
 
-- 🇳🇴 / 🇬🇧 **Language toggle** (default Norwegian), remembered in `localStorage`.
+- 🇳🇴 / 🇬🇧 **Language toggle** top-right (default Norwegian), remembered in `localStorage`.
 - 📊 **Vercel Analytics** + custom events: `cta_click` (per location) and `waitlist_signup`.
-- 🎨 Clean, modern aesthetic with one subtle accent colour (indigo `#6366f1`).
+- 🎨 Scandinavian-clean aesthetic: warm paper background, generous whitespace,
+  rounded corners, soft shadows, and one warm accent colour (terracotta `#C2694C`).
+
+### Placeholders to swap before launch
+
+- **Product name** "Postly" (header / footer / metadata).
+- **Founder** name, role and photo ("Mari Haugen" + initials avatar) in the trust row.
+- **Waitlist counter** `WAITLIST_COUNT` in `app/page.tsx`.
+- The post **images** are tasteful CSS placeholders standing in for the user's
+  own uploaded photos — no external image dependency.
 
 ## Tech
 

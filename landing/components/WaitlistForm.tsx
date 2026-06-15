@@ -81,8 +81,8 @@ export default function WaitlistForm({
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </div>
-        <h3 className="text-xl font-bold text-slate-900">{t.successTitle}</h3>
-        <p className="mt-2 text-slate-600">{t.successBody}</p>
+        <h3 className="text-xl font-bold text-stone-900">{t.successTitle}</h3>
+        <p className="mt-2 text-stone-600">{t.successBody}</p>
       </div>
     );
   }
@@ -91,13 +91,13 @@ export default function WaitlistForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="wl-name"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-stone-700"
           >
             {t.name}
           </label>
@@ -109,13 +109,13 @@ export default function WaitlistForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t.namePlaceholder}
-            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20"
+            className="w-full rounded-xl border border-stone-300 px-4 py-3 text-stone-900 placeholder:text-stone-400 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20"
           />
         </div>
         <div>
           <label
             htmlFor="wl-email"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-stone-700"
           >
             {t.email}
           </label>
@@ -129,7 +129,7 @@ export default function WaitlistForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t.emailPlaceholder}
-            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20"
+            className="w-full rounded-xl border border-stone-300 px-4 py-3 text-stone-900 placeholder:text-stone-400 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20"
           />
         </div>
       </div>
@@ -148,7 +148,7 @@ export default function WaitlistForm({
         {status === "submitting" ? t.submitting : t.submit}
       </button>
 
-      <p className="mt-3 text-center text-xs text-slate-500">{t.privacy}</p>
+      <p className="mt-3 text-center text-xs text-stone-500">{t.privacy}</p>
     </form>
   );
 }
