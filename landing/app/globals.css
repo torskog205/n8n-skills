@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle reusable section container */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-semibold text-white shadow-sm transition-all hover:bg-accent-hover hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 active:scale-[0.98];
+  }
+  .kicker {
+    @apply text-sm font-semibold uppercase tracking-wider text-accent;
+  }
+}
