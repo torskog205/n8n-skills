@@ -1,0 +1,41 @@
+{
+  "name": "ai-persona-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:setup": "tsx scripts/setup-db.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "tsx scripts/setup-db.ts --reset",
+    "worker:smoke": "tsx scripts/smoke-generate.ts",
+    "inngest:dev": "inngest-cli dev -u http://localhost:3000/api/inngest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "cloudinary": "^2.5.1",
+    "eslint-config-next": "^14.2.35",
+    "inngest": "^3.27.4",
+    "next": "^14.2.35",
+    "openai": "^4.73.0",
+    "pg": "^8.13.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.6",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "dotenv": "^16.4.5",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.14",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
