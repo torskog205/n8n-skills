@@ -30,9 +30,7 @@ def test_a_scripted_six_max_hand_reaches_showdown_with_the_right_winner():
         button=0,
         sb=1,
         bb=2,
-        hole_cards=[
-            parse_cards(h) for h in ("AsKs", "QcQd", "8s8d", "KhKd", "Jc9c", "4s5h")
-        ],
+        hole_cards=[parse_cards(h) for h in ("AsKs", "QcQd", "8s8d", "KhKd", "Jc9c", "4s5h")],
         board=parse_cards("Kc8c4h2s3d"),
     )
     for _ in range(4):  # UTG, HJ, CO, BTN

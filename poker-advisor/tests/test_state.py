@@ -69,7 +69,7 @@ def test_preflop_action_starts_left_of_the_big_blind():
 
 def test_postflop_action_starts_left_of_the_button():
     gs = new_6max()
-    for _ in range(4):  # UTG, HJ, CO, BTN all fold... no: everyone calls
+    for _ in range(4):  # UTG, HJ, CO, BTN limp
         gs.apply(Action.call())
     gs.apply(Action.call())  # SB completes
     gs.apply(Action.check())  # BB checks its option
@@ -194,7 +194,9 @@ def test_the_hand_ends_when_everyone_folds_to_the_big_blind():
     for _ in range(5):
         gs.apply(Action.fold())
     assert gs.is_complete
-    assert gs.result.payouts == {2: 3}
+    # the uncalled half of the big blind comes straight back, so the pot is 2
+    assert gs.result.payouts == {2: 2}
+    assert gs.result.refunds == {2: 1}
     assert gs.result.final_stacks == [100, 99, 101, 100, 100, 100]
     assert gs.result.went_to_showdown is False
 
@@ -279,9 +281,7 @@ def test_folding_when_you_could_check_is_legal_but_recorded():
 def random_hand(seed: int, num_players: int) -> GameState:
     rng = random.Random(seed)
     stacks = [rng.randint(2, 400) for _ in range(num_players)]
-    gs = GameState.new_hand(
-        stacks=stacks, button=rng.randrange(num_players), sb=1, bb=2, seed=seed
-    )
+    gs = GameState.new_hand(stacks=stacks, button=rng.randrange(num_players), sb=1, bb=2, seed=seed)
     while not gs.is_complete:
         legal = gs.legal_actions()
         choices = []
@@ -293,9 +293,7 @@ def random_hand(seed: int, num_players: int) -> GameState:
             choices.append(Action.fold())
         if legal.can_raise:
             size = rng.randint(legal.min_raise_to, legal.max_raise_to)
-            choices.append(
-                Action.bet(size) if legal.is_opening_bet else Action.raise_to(size)
-            )
+            choices.append(Action.bet(size) if legal.is_opening_bet else Action.raise_to(size))
         gs.apply(rng.choice(choices))
         gs.check_invariants()
     return gs

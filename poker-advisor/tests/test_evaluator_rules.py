@@ -8,7 +8,7 @@ against something that was written to be obviously correct rather than fast.
 from __future__ import annotations
 
 from collections import Counter
-from itertools import combinations
+from itertools import combinations, pairwise
 
 import pytest
 
@@ -220,7 +220,7 @@ def test_rank_space_is_monotone_in_category():
         lowest_seen.setdefault(c, r)
         highest_seen[c] = r
     ordered = sorted(HandCategory)
-    for weaker, stronger in zip(ordered, ordered[1:], strict=False):
+    for weaker, stronger in pairwise(ordered):
         assert highest_seen[weaker] < lowest_seen[stronger]
 
 

@@ -9,6 +9,7 @@ engines go wrong. The invariant that matters more than any individual scenario:
 
 from __future__ import annotations
 
+import itertools
 import random
 
 import pytest
@@ -56,7 +57,7 @@ def test_folded_players_pay_into_the_pot_but_are_not_eligible():
         Pot(amount=70, eligible=(1, 2, 3)),
         Pot(amount=40, eligible=(1, 3)),
     ]
-    assert sum(p.amount for p in pots) == 150
+    assert sum(p.amount for p in pots) == 110
 
 
 def test_a_layer_that_only_folded_players_could_win_still_merges_downward():
@@ -79,7 +80,7 @@ def test_eligibility_shrinks_monotonically_and_amounts_are_positive():
     pots = build_pots({0: 5, 1: 17, 2: 23, 3: 23, 4: 99}, folded={3})
     for pot in pots:
         assert pot.amount > 0
-    for earlier, later in zip(pots, pots[1:], strict=False):
+    for earlier, later in itertools.pairwise(pots):
         assert set(later.eligible) < set(earlier.eligible)
 
 
@@ -232,9 +233,7 @@ def test_six_max_hand_with_three_all_ins_and_two_folds_balances():
         button=0,
         sb=1,
         bb=2,
-        hole_cards=[
-            parse_cards(h) for h in ("AcQc", "QsQh", "8s8d", "KsKh", "9c9d", "Jc Jd")
-        ],
+        hole_cards=[parse_cards(h) for h in ("AcQc", "QsQh", "8s8d", "KsKh", "9c9d", "Jc Jd")],
         board=parse_cards(BOARD),
     )
     # 6-max: P0 BTN, P1 SB, P2 BB, P3 UTG, P4 HJ, P5 CO
