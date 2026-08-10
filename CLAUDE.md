@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> **Also in this repository**: `poker-advisor/` holds an unrelated project, the
+> Poker AI Advisor (`pokerbrain`). It has its own `poker-advisor/CLAUDE.md` —
+> read that instead when working in that directory. Nothing below applies to it.
+
 ## Project Overview
 
 This is the **n8n-skills** repository - a collection of Claude Code skills designed to teach AI assistants how to build flawless n8n workflows using the n8n-mcp MCP server.

@@ -58,6 +58,32 @@ def test_a_scripted_six_max_hand_reaches_showdown_with_the_right_winner():
     assert sum(result.final_stacks) == 600
 
 
+def test_a_split_pot_hands_the_odd_chip_to_the_first_seat_left_of_the_button():
+    """The board plays for both players and the pot is odd, so one chip is left over."""
+    gs = GameState.new_hand(
+        stacks=[100, 100, 100],
+        button=0,
+        sb=1,
+        bb=2,
+        hole_cards=[parse_cards(h) for h in ("2c3c", "4d5d", "2h3h")],
+        board=parse_cards("AhKdQcJs9h"),
+    )
+    gs.apply(Action.call())  # P0 on the button limps
+    gs.apply(Action.fold())  # P1 in the small blind folds, leaving 1 dead
+    gs.apply(Action.check())  # P2 in the big blind checks its option
+    for _ in range(6):  # three streets, two players, all checks
+        gs.apply(Action.check())
+
+    result = gs.result
+    assert result.went_to_showdown
+    assert result.showdown_ranks[0] == result.showdown_ranks[2]  # the board plays
+    # pot is 1 + 2 + 2 = 5; P2 is nearer the button's left than P0, so takes the odd chip
+    assert [(p.amount, p.eligible) for p in result.pots] == [(5, (0, 2))]
+    assert result.payouts == {0: 2, 2: 3}
+    assert result.final_stacks == [100, 99, 101]
+    assert sum(result.final_stacks) == 300
+
+
 @pytest.mark.parametrize("num_players", [2, 3, 4, 5, 6])
 def test_many_hands_at_a_table_conserve_chips(num_players):
     """Play a session: winners' chips carry over, the table total never moves."""
